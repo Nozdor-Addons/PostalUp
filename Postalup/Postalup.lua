@@ -583,6 +583,26 @@ function Postalup:GetMoneyStringPlain(money)
 	end
 end
 
+-- Сумка для реагентов (NOZDOR, 5-я ячейка сумки): реагент из письма сервер
+-- кладёт в неё, обычные ячейки он не займёт. Реагент — как у сервера:
+-- хозяйственные товары, самоцветы и предметы класса «Реагенты».
+local REAGENT_CLASS_NAMES = { ["Реагенты"] = true, ["Reagent"] = true }
+do
+	local _, _, _, _, _, tradeGoods, _, _, _, gem = GetAuctionItemClasses()
+	if tradeGoods then REAGENT_CLASS_NAMES[tradeGoods] = true end
+	if gem then REAGENT_CLASS_NAMES[gem] = true end
+end
+
+function Postalup:ReagentBagTakesAttachment(mailIndex, attachIndex)
+	local bag = IsReagentBagSupported and IsReagentBagSupported() and REAGENTBAG_CONTAINER
+	if not bag or (GetContainerNumFreeSlots(bag) or 0) == 0 then
+		return false
+	end
+	local link = GetInboxItemLink(mailIndex, attachIndex)
+	local itemType = link and select(6, GetItemInfo(link))
+	return itemType ~= nil and REAGENT_CLASS_NAMES[itemType] == true
+end
+
 function Postalup:CountItemsAndMoney()
 	local numAttach = 0
 	local numGold = 0
