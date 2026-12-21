@@ -286,7 +286,7 @@ function Postalup_Select:ProcessNext()
 						free = free + bagFree
 					end
 				end
-				if free <= Postalup.db.profile.Selectup.KeepFreeSpace then
+				if free <= Postalup.db.profile.Selectup.KeepFreeSpace and not Postalup:ReagentBagTakesAttachment(mailIndex, attachIndex) then
 					invFull = true
 					Postalup:Print(format(L["Not taking more items as there are now only %d regular bagslots free."], free))
 				end
