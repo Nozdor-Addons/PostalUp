@@ -21,6 +21,8 @@
 ## LoadManagers: AddonLoader
 ## X-LoadOn-Mailbox: true
 ## X-Email: xinhuan AT gmail DOT com
+## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 
 #@no-lib-strip@
 Libs\LibStub\LibStub.lua
