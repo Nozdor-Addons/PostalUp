@@ -97,6 +97,10 @@ function Postalup_BlackBook:BN_FRIEND_INFO_CHANGED(presenceID)
 				for token, loc_female in pairs(LOCALIZED_CLASS_NAMES_FEMALE) do
 					if loc_female == class then class = token end
 				end
+				-- NOZDOR: the new classes are readable by key but skipped by pairs()
+				for _, token in ipairs({"DEMONHUNTER", "MONK"}) do
+					if class == LOCALIZED_CLASS_NAMES_MALE[token] or class == LOCALIZED_CLASS_NAMES_FEMALE[token] then class = token end
+				end
 				faction = PLAYER_FACTION_GROUP[faction]
 				-- Insert the toon into our global db
 				local nameStr = givenName.."|"..surname
